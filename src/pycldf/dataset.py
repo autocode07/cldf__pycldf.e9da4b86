@@ -755,13 +755,13 @@ class Dataset(object):
         return self.sources.write(self.bibpath)
 
     def write(self, fname=None, **table_items):
-        if self.sources and not self.properties.get('dc:source'):
-            self.properties['dc:source'] = 'sources.bib'
-        self.write_sources()
+        self.write_metadata(fname)
         for table_type, items in table_items.items():
             table = self[table_type]
             table.common_props['dc:extent'] = table.write(items)
-        self.write_metadata(fname)
+        if self.sources and not self.properties.get('dc:source'):
+            self.properties['dc:source'] = 'sources.bib'
+        self.write_sources()
 
     def iter_rows(self, table, *cols):
         """
