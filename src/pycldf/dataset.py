@@ -376,26 +376,6 @@ class Dataset(object):
 
     def _auto_foreign_keys(self, table, component=None, table_type=None):
         assert (component is None) == (table_type is None)
-        for col in table.tableSchema.columns:
-            if col.propertyUrl and col.propertyUrl.uri in TERMS.by_uri:
-                ref_name = TERMS.by_uri[col.propertyUrl.uri].references
-                if (component is None and not ref_name) or \
-                        (component is not None and ref_name != table_type):
-                    continue
-                if any(fkey.columnReference == [col.name]
-                       for fkey in table.tableSchema.foreignKeys):
-                    continue
-                if component is None:
-                    # Let's see whether we have the component this column references:
-                    try:
-                        ref = self[ref_name]
-                    except KeyError:
-                        continue
-                else:
-                    ref = component
-                idcol = ref.get_column(term_uri('id'))
-                table.add_foreign_key(
-                    col.name, ref.url.string, idcol.name if idcol is not None else 'ID')
 
     @property
     def bibpath(self):
