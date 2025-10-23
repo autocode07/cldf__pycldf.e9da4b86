@@ -227,9 +227,6 @@ class Dataset(object):
         :return: `csvw.metadata.Table` instance.
         """
         t = self.add_component({"url": url, "tableSchema": {"columns": []}}, *cols)
-        if 'primaryKey' in kw:
-            t.tableSchema.primaryKey = attr.fields_dict(Schema)['primaryKey'].converter(
-                kw.pop('primaryKey'))
         return t
 
     def remove_table(self, table):
