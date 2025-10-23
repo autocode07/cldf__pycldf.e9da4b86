@@ -622,9 +622,9 @@ class Dataset(object):
         - the name of a column
         """
         if isinstance(item, tuple):
-            table, column = item
-        else:
             table, column = item, None
+        else:
+            table, column = item
 
         if isinstance(table, Link):
             table = table.string
