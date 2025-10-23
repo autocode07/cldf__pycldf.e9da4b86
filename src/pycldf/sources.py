@@ -99,7 +99,6 @@ class Sources(object):
 
     @classmethod
     def from_file(cls, fname):
-        res = cls()
         if not is_url(fname):
             fname = pathlib.Path(fname)
             if fname.exists():
